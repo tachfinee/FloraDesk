@@ -1,0 +1,95 @@
+
+
+const url = './plants.json'
+
+
+async function getData(){
+    const response = await fetch(url)
+    const data = await response.json()
+    return data.plants
+
+}
+
+
+
+main()
+
+const plantesCards=document.getElementById("plantesCards")
+const references =document.getElementById("references")
+const stock= document.getElementById("stock")
+const total=document.getElementById("total")
+
+
+async function main(){
+    const plantes = await getData()
+    
+    afficherPlantes(plantes)
+    dashboard(plantes)
+
+
+    
+    
+
+}
+
+function dashboard(plantes){
+    references.textContent=`${getReference(plantes)}`
+    stock.textContent=`${getQuantity(plantes)}`
+    total.textContent=`${getTotal(plantes)} DH`
+}
+function getReference(plantes){
+    return plantes.length
+}
+function getQuantity(plantes){
+    return plantes.reduce((acc,plante)=>acc+plante.quantity,0)
+}
+
+function getTotal(plantes){
+    return plantes.reduce((acc,plante)=>acc+plante.quantity*plante.price,0)
+}
+
+function afficherPlantes(plantes){
+    plantes.forEach((plante)=>{
+        plantesCards.appendChild(planteCard(plante))
+    })
+}
+
+function planteCard(plante){
+    const div1 = document.createElement("div")
+    div1.setAttribute("class","max-w-sm rounded overflow-hidden shadow-lg")
+    const div2 = document.createElement("img")
+    div2.setAttribute("class","w-full")
+    div2.setAttribute("alt",`${plante.name}`)
+    div2.setAttribute("src",`${plante.image}`)
+    const div3 = document.createElement("div")
+    div3.setAttribute("class","px-6 py-4")
+    const div4=document.createElement("div")
+    div4.setAttribute("class","font-bold text-2xl mb-2")
+    div4.textContent=`${plante.name}`
+    const div5=document.createElement("span")
+    div5.setAttribute("class","text-gray-700 text-left")
+    const div6=document.createElement("p")
+    div6.textContent=`Nom scientifique : ${plante.scientificName}`
+    const div7=document.createElement("p")
+    div7.textContent=`Catégorie : ${plante.category}`
+    const div8=document.createElement("p")
+    div8.textContent=`Exposition : ${plante.exposition}`
+    const div9=document.createElement("p")
+    div9.textContent=`Arrosage : ${plante.watering}`
+    const div10=document.createElement("p")
+    div10.textContent=`Quantité :${plante.quantity}`
+    const div11=document.createElement("p")
+    div11.textContent=`Prix : ${plante.price}`
+    const supprimer=document.createElement("button")
+    supprimer.setAttribute("class","bg-red-500 hover:bg-red-700 text-white font-bold py-2 px-4 rounded")
+    supprimer.textContent="Supprimer"
+    supprimer.addEventListener('click',deletePlante)
+
+    div1.append(div2,div3)
+    div3.append(div4,div5)
+    div5.append(div6,div7,div8,div9,div10,div11,supprimer)
+
+    return div1
+}
+
+

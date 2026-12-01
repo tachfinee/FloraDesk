@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="flex flex-row">
+<header id="sidebar" class="p-5 bg-[#08241F] text-[#839D99] w-96 h-screen ">
+
+    <nav class="top-5 flex flex-col gap-4">
+
+        <h2 class="text-2xl">FloraDesk</h2>
+        <hr/>
+        <ul class="flex flex-col">
+        <li class="mr-2">
+            <a class="text-left block rounded py-2 px-4 hover:bg-[#1E3937] flex flex-row gap-3" href="#">
+                <img src="assets/icons/dashboard.png" alt="dashboard">
+                <span>Dashboard</span>
+            </a>
+        </li>
+        <li class="mr-2">
+            <a class="text-left block rounded py-2 px-4 hover:bg-[#1E3937] flex flex-row gap-3" href="#">
+                <img src="assets/icons/plant.png" alt="plant">
+                <span>Inventaire des plantes</span>
+            </a>
+        </li>
+        <li class="mr-2">
+            <a class="text-left block rounded py-2 px-4 hover:bg-[#1E3937] flex flex-row gap-3" href="#">
+                <img src="assets/icons/add.png" alt="plant">
+                <span>Ajouter une plante</span>
+            </a>
+        </li>
+        </ul>
+    </nav>
+
+
+</header>
+<main class="overflow-auto h-screen w-full p-5">
+    <h2 class="text-4xl m-6">Dashboard</h1>
+    <div class="grid grid-cols-3 gap-4 m-6">
+        <article class="p-5 border border-2 border-[#EFEFEF] rounded-xl text-center">
+            <h2>Nombre total de références :</h2>
+            <span class="text-4xl" id="references"></span>
+        </article>
+        <article class="p-5 border border-2 border-[#EFEFEF] rounded-xl text-center">
+            <h2>Quantité globale d'unités en stock :</h2>
+            <span class="text-4xl" id="stock"></span>
+        </article>
+        <article class="p-5 border border-2 border-[#EFEFEF] rounded-xl text-center">
+            <h2>Valeur financière totale de l'inventaire :</h2>
+            <span class="text-4xl" id="total"></span>
+        </article>
+    </div>
+    <div class="bg-[#E7F2E9] rounded-xl p-6 flex flex-col gap-8">
+        <h2 class="text-4xl">Météo</h2>
+        <form class="">
+            <label for="pet-select">Ville:</label>
+
+            <select name="ville" id="pet-select">
+                <option value="">Veuillez selectionner une ville</option>
+                <option value="dog">Agadir</option>
+                <option value="cat">Youssoufia</option>
+                <option value="hamster">Casablanca</option>
+                <option value="parrot">Rabat</option>
+
+            </select>
+        </form>
+        <div class="">
+            <span class="text-4xl">22 °C </span>
+            <div class="grid grid-cols-3 gap-4 m-6 text-[#839D99]">
+                
+                <article class="bg-[#08241F] border rounded-xl p-4 flex flex-row items-center gap-4">
+                    <img src="assets/icons/wind.png" alt="">
+                    <div class="flex flex-col gap-2">
+                        
+                        <h3>Vent</h3>
+                        <span class="text-2xl">11 km/h</span>
+                    </div>
+                    
+                </article>
+                
+                                <article class="bg-[#08241F] border rounded-xl p-4 flex flex-row items-center gap-4">
+                    <img src="assets/icons/rainy.png" alt="">
+                    <div class="flex flex-col gap-2">
+                        
+                        <h3>Précipitations</h3>
+                        <span class="text-2xl">0%</span>
+                    </div>
+                    
+                </article>
+
+                <article class="text-[#08241F] border rounded-xl p-4 flex flex-col ">
+                    <h3>Conseil d'entretien</h3>
+                    <span class="text-2xl">Risque de pluie : réduire l'arrosage extérieur </span>
+                </article>
+            </div>
+        </div>
+
+
+
+    </div>
+    
+    <div class="m-8 text-center border border-2 border-[#EFEFEF] rounded-xl">
+        <h2 class="text-5xl m-6">Inventaire des plantes</h2>
+        <div class="grid grid-cols-3 p-5  m-4 gap-8" id="plantesCards">
+            
+            
+
+        </div>
+
+
+    </div>
+    <dialog id="myDialog">
+        <p>This is a native dialog box!</p>
+        <button id="closeDialog">Close Dialog</button>
+    </dialog>
+    <div id="ajout" class="bg-[#08241F] text-[#839D99] rounded-xl p-6 flex flex-col gap-8">
+        <form class="flex flex-col gap-4">
+            <label for="fname">Nom de la plante :</label>
+            <input type="text" name="fname" class="border rounded w-full">
+            <div class="grid grid-cols-2 gap-4">
+                <div class="flex flex-col gap-4">
+                    <label for="lname">Nom scientifique :</label>
+                    <input type="text" name="lname" class="border rounded w-sm">
+                </div>
+                <div class="flex flex-col gap-4">
+                    <label for="lname">Categorie :</label>
+                    <input type="text" name="lname" class="border rounded w-sm">
+                </div>
+                <div class="flex flex-col gap-4">
+                    <label for="lname">Exposition :</label>
+                    <input type="text" name="lname" class="border rounded w-sm">
+                </div>
+                <div class="flex flex-col gap-4">
+                    <label for="lname">Arrosage :</label>
+                    <input type="text" name="lname" class="border rounded w-sm">
+                </div>
+                <div class="flex flex-col gap-4">
+                    <label for="lname">Quantité :</label>
+                    <input type="text" name="lname" class="border rounded w-sm">
+                </div>
+                <div class="flex flex-col gap-4">
+                    <label for="lname">Prix :</label>
+                    <input type="text" name="lname" class="border rounded w-sm">
+                </div>
+                
+            </div>
+
+            <input type="submit" value="Ajouter" class="text-[#08241F] bg-[#E7F2E9] p-4 rounded-xl">
+        </form>
+
+    </div>
+
+    
+
+</main>
+
+
+<script src="js/app.js"></script>
+</body>
+</html>
