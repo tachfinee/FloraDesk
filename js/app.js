@@ -18,18 +18,68 @@ const plantesCards=document.getElementById("plantesCards")
 const references =document.getElementById("references")
 const stock= document.getElementById("stock")
 const total=document.getElementById("total")
+const ajoutPlanteBtn=document.getElementById("ajoutPlante")
+const ajoutPlanteDialog = document.getElementById("ajoutPlanteDialog")
+const closeDialog=document.getElementById("closeDialog")
 
+let plantes = [];
 
 async function main(){
-    const plantes = await getData()
+    plantes = await getData()
     
     afficherPlantes(plantes)
     dashboard(plantes)
 
+    ajoutPlanteBtn.addEventListener("click",()=>{
+        ajoutPlanteDialog.showModal()
+    })
 
-    
-    
+    closeDialog.addEventListener("click",()=>{
+        ajoutPlanteDialog.close()
+    })
 
+    formAjout.addEventListener("submit",(event)=>{
+        event.preventDefault()
+        console.log(event.currentTarget.pname.value)
+        ajoutPlante(event)
+        afficherPlantes(plantes)
+        formAjout.reset()
+        ajoutPlanteDialog.close()
+    })
+}
+
+function validation(event){
+    try{
+
+    }catch(error){
+
+    }
+}
+
+function isNotEmpty(event,str){
+    if(str=="pname"){
+        if(event.currentTarget.pname.value == 0){
+            throw new Error("")
+        }
+    }
+    
+}
+
+function ajoutPlante(event){
+    let plante = {
+      "id": crypto.randomUUID(),
+      "name": event.currentTarget.pname.value,
+      "scientificName": event.currentTarget.scientificName.value,
+      "category": event.currentTarget.category.value,
+      "exposition": event.currentTarget.exposition.value,
+      "watering": event.currentTarget.watering.value,
+      "quantity": Number(event.currentTarget.quantity.value),
+      "price": Number(event.currentTarget.price.value),
+      "image": event.currentTarget.image.value
+    }
+
+    plantes.push(plante)
+    console.log(plantes)
 }
 
 function dashboard(plantes){
@@ -38,7 +88,7 @@ function dashboard(plantes){
     total.textContent=`${getTotal(plantes)} DH`
 }
 function getReference(plantes){
-    return plantes.length
+    return plantes.filter(plante=>plante.quantity!=0).length
 }
 function getQuantity(plantes){
     return plantes.reduce((acc,plante)=>acc+plante.quantity,0)
@@ -49,9 +99,17 @@ function getTotal(plantes){
 }
 
 function afficherPlantes(plantes){
+    plantesCards.textContent=""
     plantes.forEach((plante)=>{
         plantesCards.appendChild(planteCard(plante))
     })
+}
+
+function deletePlante(event){
+    const id = event.currentTarget.dataset.supprimer
+    console.log("---------")
+    console.log(plantes)
+    
 }
 
 function planteCard(plante){
@@ -82,14 +140,27 @@ function planteCard(plante){
     div11.textContent=`Prix : ${plante.price}`
     const supprimer=document.createElement("button")
     supprimer.setAttribute("class","bg-red-500 hover:bg-red-700 text-white font-bold py-2 px-4 rounded")
+    supprimer.setAttribute("data-supprimer",`${plante.id}`)
     supprimer.textContent="Supprimer"
     supprimer.addEventListener('click',deletePlante)
+
+
+    if(plante.quantity<=5){
+        div5.append(stockCritique())
+    }
+
 
     div1.append(div2,div3)
     div3.append(div4,div5)
     div5.append(div6,div7,div8,div9,div10,div11,supprimer)
 
+
     return div1
 }
 
-
+function stockCritique(){
+    let stock = document.createElement("span")
+    stock.setAttribute("class","inline-block bg-red-200 rounded-full px-3 py-1 text-sm font-semibold text-red-700 mr-2 mb-2")
+    stock.textContent="Stock critique"
+    return stock
+}

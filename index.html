@@ -37,7 +37,7 @@
 
 
 </header>
-<main class="overflow-auto h-screen w-full p-5">
+<main class="overflow-auto h-screen w-full p-5 flex flex-col">
     <h2 class="text-4xl m-6">Dashboard</h1>
     <div class="grid grid-cols-3 gap-4 m-6">
         <article class="p-5 border border-2 border-[#EFEFEF] rounded-xl text-center">
@@ -81,7 +81,7 @@
                     
                 </article>
                 
-                                <article class="bg-[#08241F] border rounded-xl p-4 flex flex-row items-center gap-4">
+                <article class="bg-[#08241F] border rounded-xl p-4 flex flex-row items-center gap-4">
                     <img src="assets/icons/rainy.png" alt="">
                     <div class="flex flex-col gap-2">
                         
@@ -102,6 +102,10 @@
 
     </div>
     
+    <button id="ajoutPlante" class="bg-[#08241F] text-[#839D99] hover:bg-[#114239] font-bold py-2 px-4 rounded mt-10 self-end">
+        Ajouter une plante
+    </button>
+
     <div class="m-8 text-center border border-2 border-[#EFEFEF] rounded-xl">
         <h2 class="text-5xl m-6">Inventaire des plantes</h2>
         <div class="grid grid-cols-3 p-5  m-4 gap-8" id="plantesCards">
@@ -112,47 +116,53 @@
 
 
     </div>
-    <dialog id="myDialog">
-        <p>This is a native dialog box!</p>
-        <button id="closeDialog">Close Dialog</button>
-    </dialog>
-    <div id="ajout" class="bg-[#08241F] text-[#839D99] rounded-xl p-6 flex flex-col gap-8">
-        <form class="flex flex-col gap-4">
-            <label for="fname">Nom de la plante :</label>
-            <input type="text" name="fname" class="border rounded w-full">
+    <dialog id="ajoutPlanteDialog" class="m-auto rounded-xl shadow-lg backdrop:bg-black/50">
+        <div class="bg-[#08241F] text-[#839D99] p-6 flex flex-col gap-8">
+        <form class="flex flex-col gap-4" id="formAjout">
+            <label for="pname">Nom de la plante*</label>
+            <input type="text" name="pname" class="border rounded w-full">
             <div class="grid grid-cols-2 gap-4">
                 <div class="flex flex-col gap-4">
-                    <label for="lname">Nom scientifique :</label>
-                    <input type="text" name="lname" class="border rounded w-sm">
+                    <label for="scientificName">Nom scientifique*</label>
+                    <input type="text" name="scientificName" class="border rounded w-sm">
                 </div>
                 <div class="flex flex-col gap-4">
-                    <label for="lname">Categorie :</label>
-                    <input type="text" name="lname" class="border rounded w-sm">
+                    <label for="category">Categorie*</label>
+                    <input type="text" name="category" class="border rounded w-sm">
                 </div>
                 <div class="flex flex-col gap-4">
-                    <label for="lname">Exposition :</label>
-                    <input type="text" name="lname" class="border rounded w-sm">
+                    <label for="exposition">Exposition*</label>
+                    <input type="text" name="exposition" class="border rounded w-sm">
                 </div>
                 <div class="flex flex-col gap-4">
-                    <label for="lname">Arrosage :</label>
-                    <input type="text" name="lname" class="border rounded w-sm">
+                    <label for="watering">Arrosage*</label>
+                    <input type="text" name="watering" class="border rounded w-sm">
                 </div>
                 <div class="flex flex-col gap-4">
-                    <label for="lname">Quantité :</label>
-                    <input type="text" name="lname" class="border rounded w-sm">
+                    <label for="quantity">Quantité*</label>
+                    <input type="text" name="quantity" class="border rounded w-sm">
                 </div>
                 <div class="flex flex-col gap-4">
-                    <label for="lname">Prix :</label>
-                    <input type="text" name="lname" class="border rounded w-sm">
+                    <label for="price">Prix*</label>
+                    <input type="text" name="price" class="border rounded w-sm">
                 </div>
                 
             </div>
+            <label for="image">Image</label>
+            <input type="text" name="image" class="border rounded w-full">
 
-            <input type="submit" value="Ajouter" class="text-[#08241F] bg-[#E7F2E9] p-4 rounded-xl">
+            <input type="submit" value="Ajouter" class="text-[#08241F] bg-[#10B981] hover:bg-[#059669] p-2 rounded-lg self-start">
+            
         </form>
-
+        <button id="closeDialog" class="text-center rounded text-[#08241F] hover:bg-[#D2E6D6] bg-[#E7F2E9]">Fermer</button>
     </div>
 
+
+
+
+        
+    </dialog>
+    
     
 
 </main>
