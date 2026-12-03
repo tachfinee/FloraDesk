@@ -5,6 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+
 </head>
 <body class="flex flex-row">
 <header id="sidebar" class="p-5 bg-[#08241F] text-[#839D99] w-96 h-screen ">
@@ -14,32 +17,26 @@
         <h2 class="text-2xl">FloraDesk</h2>
         <hr/>
         <ul class="flex flex-col">
-        <li class="mr-2">
-            <a class="text-left block rounded py-2 px-4 hover:bg-[#1E3937] flex flex-row gap-3" href="#">
-                <img src="assets/icons/dashboard.png" alt="dashboard">
-                <span>Dashboard</span>
-            </a>
-        </li>
-        <li class="mr-2">
-            <a class="text-left block rounded py-2 px-4 hover:bg-[#1E3937] flex flex-row gap-3" href="#">
-                <img src="assets/icons/plant.png" alt="plant">
-                <span>Inventaire des plantes</span>
-            </a>
-        </li>
-        <li class="mr-2">
-            <a class="text-left block rounded py-2 px-4 hover:bg-[#1E3937] flex flex-row gap-3" href="#">
-                <img src="assets/icons/add.png" alt="plant">
-                <span>Ajouter une plante</span>
-            </a>
-        </li>
+            <li class="mr-2">
+                <a class="text-left block rounded py-2 px-4 hover:bg-[#1E3937] flex flex-row gap-3" href="#dashboard">
+                    <img src="assets/icons/dashboard.png" alt="dashboard">
+                    <span>Dashboard</span>
+                </a>
+            </li>
+            <li class="mr-2">
+                <a class="text-left block rounded py-2 px-4 hover:bg-[#1E3937] flex flex-row gap-3" href="#inventaire">
+                    <img src="assets/icons/plant.png" alt="plant">
+                    <span>Inventaire des plantes</span>
+                </a>
+            </li>
         </ul>
     </nav>
 
 
 </header>
 <main class="overflow-auto h-screen w-full p-5 flex flex-col">
-    <h2 class="text-4xl m-6">Dashboard</h1>
-    <div class="grid grid-cols-3 gap-4 m-6">
+    <h2 class="text-4xl m-6" id="dashboard">Dashboard</h2>
+    <div class="grid grid-cols-3 gap-4 m-6" >
         <article class="p-5 border border-2 border-[#EFEFEF] rounded-xl text-center">
             <h2>Nombre total de références :</h2>
             <span class="text-4xl" id="references"></span>
@@ -106,7 +103,7 @@
         Ajouter une plante
     </button>
 
-    <div class="m-8 text-center border border-2 border-[#EFEFEF] rounded-xl">
+    <div class="m-8 text-center border border-2 border-[#EFEFEF] rounded-xl" id="inventaire">
         <h2 class="text-5xl m-6">Inventaire des plantes</h2>
         <div class="grid grid-cols-3 p-5  m-4 gap-8" id="plantesCards">
             
@@ -158,7 +155,8 @@
             <label for="image">Image</label>
             <input type="text" name="image" class="border rounded w-full">
 
-            <input type="submit" value="Ajouter" class="text-[#08241F] bg-[#10B981] hover:bg-[#059669] p-2 rounded-lg self-start">
+            <input type="hidden" name="id">
+            <input type="submit" value="Save" class="text-[#08241F] bg-[#10B981] hover:bg-[#059669] p-2 rounded-lg self-start">
             
         </form>
         <button id="closeDialog" class="text-center rounded text-[#08241F] hover:bg-[#D2E6D6] bg-[#E7F2E9]">Fermer</button>
@@ -170,7 +168,12 @@
         
     </dialog>
     
-    
+    <dialog id="deleteConfirmationDialog" class="m-auto rounded-xl shadow-lg backdrop:bg-black/50 p-8">
+        <p>ok</p>
+        <button id="closeDeleteDialogYes" class="text-center rounded text-[#08241F] hover:bg-[#D2E6D6] bg-[#E7F2E9]">Oui</button>
+        <button id="closeDeleteDialogFermer" class="text-center rounded text-[#08241F] hover:bg-[#D2E6D6] bg-[#E7F2E9]">Fermer</button>
+    </dialog>
+
 
 </main>
 
