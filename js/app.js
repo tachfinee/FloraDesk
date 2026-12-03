@@ -21,7 +21,7 @@ const total=document.getElementById("total")
 const ajoutPlanteBtn=document.getElementById("ajoutPlante")
 const ajoutPlanteDialog = document.getElementById("ajoutPlanteDialog")
 const closeDialog=document.getElementById("closeDialog")
-
+const search=document.getElementById("search")
 
 
 let pname = document.getElementById("pname")
@@ -345,3 +345,9 @@ function stockCritique(){
     stock.textContent="Stock critique"
     return stock
 }
+
+search.addEventListener("input",(e)=>{
+    
+    const searchedPlantes = plantes.filter(plante=>plante.name.toUpperCase().includes(e.target.value.toUpperCase()) || plante.scientificName.toUpperCase().includes(e.target.value.toUpperCase()))
+    afficherPlantes(searchedPlantes)
+})
