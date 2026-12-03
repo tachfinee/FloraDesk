@@ -22,7 +22,7 @@ const ajoutPlanteBtn=document.getElementById("ajoutPlante")
 const ajoutPlanteDialog = document.getElementById("ajoutPlanteDialog")
 const closeDialog=document.getElementById("closeDialog")
 const search=document.getElementById("search")
-
+const filterCategory=document.getElementById("filterCategory")
 
 let pname = document.getElementById("pname")
 let scientificName = document.getElementById("scientificName")
@@ -350,4 +350,12 @@ search.addEventListener("input",(e)=>{
     
     const searchedPlantes = plantes.filter(plante=>plante.name.toUpperCase().includes(e.target.value.toUpperCase()) || plante.scientificName.toUpperCase().includes(e.target.value.toUpperCase()))
     afficherPlantes(searchedPlantes)
+})
+
+filterCategory.addEventListener("input",(e)=>{
+
+    alert(e.target.value)
+    const searchedPlantes = plantes.filter(plante => plante.category === e.target.value)
+    afficherPlantes(searchedPlantes)
+
 })
