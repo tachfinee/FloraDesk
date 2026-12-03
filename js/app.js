@@ -21,8 +21,8 @@ const total=document.getElementById("total")
 const ajoutPlanteBtn=document.getElementById("ajoutPlante")
 const ajoutPlanteDialog = document.getElementById("ajoutPlanteDialog")
 const closeDialog=document.getElementById("closeDialog")
-const deleteConfirmationDialog=document.getElementById("deleteConfirmationDialog")
-const closeDeleteDialog=document.getElementById("closeDeleteDialog")
+
+
 
 let pname = document.getElementById("pname")
 let scientificName = document.getElementById("scientificName")
@@ -84,21 +84,39 @@ async function main(){
 
 }
 
-deleteConfirmationDialog.addEventListener("click",(event)=>{
 
-    if (event.target.id==="closeDeleteDialogYes"){
-
-        deleteConfirmationDialog.close()
-    }
-    
-})
 
 function deleteUpdateEvent(event){
         const idSupprimer = event.target.dataset.supprimer
         const idModifier = event.target.dataset.modifier
         if(idSupprimer){
-            deleteConfirmationDialog.showModal()
+        
+
+
+        Swal.fire({
+            title: "Êtes-vous sûr ?",
+            text: "Voulez-vous vraiment supprimer cet élément !",
+            icon: "warning",
+            showCancelButton: true,
+            confirmButtonColor: "#3085d6",
+            cancelButtonColor: "#d33",
+            confirmButtonText: "Supprimer",
+            cancelButtonText:"Annuler"
+            
+        })
+        .then((result) => {
             deletePlante(idSupprimer)
+            if (result.isConfirmed) Swal.fire({
+                title: "Supprimé!",
+                text: "Votre élément a été supprimé.",
+                icon: "success"
+            });
+        
+        });
+
+
+
+            
         }
         if(idModifier){
             updatePlante(idModifier)
@@ -276,7 +294,7 @@ function planteCard(plante){
     const div1 = document.createElement("div")
     div1.setAttribute("class","max-w-sm rounded overflow-hidden shadow-lg")
     const div2 = document.createElement("img")
-    div2.setAttribute("class","w-full")
+    div2.setAttribute("class","w-full h-48")
     div2.setAttribute("alt",`${plante.name}`)
     div2.setAttribute("src",`${plante.image}`)
     const div3 = document.createElement("div")
