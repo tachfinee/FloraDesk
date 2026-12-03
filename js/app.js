@@ -22,6 +22,8 @@ const ajoutPlanteBtn=document.getElementById("ajoutPlante")
 const ajoutPlanteDialog = document.getElementById("ajoutPlanteDialog")
 const closeDialog=document.getElementById("closeDialog")
 
+
+
 let plantes = [];
 
 async function main(){
@@ -35,33 +37,100 @@ async function main(){
     })
 
     closeDialog.addEventListener("click",()=>{
+        formAjout.reset()
         ajoutPlanteDialog.close()
     })
 
     formAjout.addEventListener("submit",(event)=>{
         event.preventDefault()
-        console.log(event.currentTarget.pname.value)
-        ajoutPlante(event)
-        afficherPlantes(plantes)
-        formAjout.reset()
-        ajoutPlanteDialog.close()
+        if (validation(event)){
+            ajoutPlante(event)
+            afficherPlantes(plantes)
+        
+            ajoutPlanteDialog.close()
+        }
+        
+
     })
 }
 
 function validation(event){
-    try{
+    let pname = document.getElementById("pname")
+    let scientificName = document.getElementById("scientificName")
+    let category = document.getElementById("category")
+    let exposition = document.getElementById("exposition")
+    let watering = document.getElementById("watering")
+    let quantity = document.getElementById("quantity")
+    let price = document.getElementById("price")
 
-    }catch(error){
+    let valide=true
 
+    if (event.currentTarget.pname.value == ""){
+        
+        pname.textContent="Ce champ ne peut pas être vide"
+        valide=false
     }
+    if (event.currentTarget.scientificName.value == ""){
+        
+        scientificName.textContent="Ce champ ne peut pas être vide"
+        valide=false
+    }
+    if (event.currentTarget.category.value == ""){
+        
+        category.textContent="Ce champ ne peut pas être vide"
+        valide=false
+    }
+    if (event.currentTarget.exposition.value == ""){
+        
+        exposition.textContent="Ce champ ne peut pas être vide"
+        valide=false
+    }
+    if (event.currentTarget.watering.value == ""){
+        
+        watering.textContent="Ce champ ne peut pas être vide"
+        valide=false
+    }
+    if (event.currentTarget.quantity.value == ""){
+        
+        quantity.textContent="Ce champ ne peut pas être vide"
+        valide=false
+    }else if(Number(event.currentTarget.quantity.value) < 0){
+        quantity.textContent="La quantité doit être supérieur à zéro"
+        valide=false
+    }
+    if (event.currentTarget.price.value == ""){
+        
+        price.textContent="Ce champ ne peut pas être vide"
+        valide=false
+    }else if(Number(event.currentTarget.price.value) < 0){
+        price.textContent="La quantité doit être supérieur à zéro"
+        valide=false
+    }
+
+    if(!valide){
+        return false
+    }
+    
 }
 
 function isNotEmpty(event,str){
     if(str=="pname"){
         if(event.currentTarget.pname.value == 0){
-            throw new Error("")
+            throw new Error(`Le champ Nom de la plante est vide`)
         }
     }
+    if(str=="scientificName"){
+        if(event.currentTarget.scientificName.value == 0){
+            throw new Error(`Le champ Nom scientifique est vide`)
+        }
+    }
+        if(str=="scientificName"){
+        if(event.currentTarget.pname.value == 0){
+            throw new Error(`Le champ Nom scientifique est vide`)
+        }
+    }
+
+    
     
 }
 
