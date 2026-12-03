@@ -62,17 +62,25 @@ async function main(){
 
     })
 
-    plantesCards.addEventListener("click",(event)=>{
-        const id = event.target.dataset.supprimer
-        if(!id){
-            return
-        }
-        deletePlante(id)
-        
-    })
+    plantesCards.addEventListener("click",deleteUpdateEvent)
 
 }
 
+function deleteUpdateEvent(event){
+        const idSupprimer = event.target.dataset.supprimer
+        const idModifier = event.target.dataset.modifier
+        if(idSupprimer){
+            deletePlante(idSupprimer)
+        }
+        if(idModifier){
+            console.log(idModifier)
+        }
+        
+
+
+}
+
+//event -> afficher -> event
 
 function validation(event){
 
@@ -213,9 +221,13 @@ function planteCard(plante){
     const div11=document.createElement("p")
     div11.textContent=`Prix : ${plante.price}`
     const supprimer=document.createElement("button")
-    supprimer.setAttribute("class","bg-red-500 hover:bg-red-700 text-white font-bold py-2 px-4 rounded")
+    supprimer.setAttribute("class","bg-red-500 hover:bg-red-700 text-white font-bold m-2 py-2 px-4 rounded")
     supprimer.setAttribute("data-supprimer",`${plante.id}`)
     supprimer.textContent="Supprimer"
+    const modifier=document.createElement("button")
+    modifier.className="bg-blue-500 hover:bg-blue-700 text-white font-bold m-2 py-2 px-4 rounded"
+    modifier.setAttribute("data-modifier",`${plante.id}`)
+    modifier.textContent="Modifier"
 
 
     if(plante.quantity<=5){
@@ -225,7 +237,7 @@ function planteCard(plante){
 
     div1.append(div2,div3)
     div3.append(div4,div5)
-    div5.append(div6,div7,div8,div9,div10,div11,supprimer)
+    div5.append(div6,div7,div8,div9,div10,div11,supprimer,modifier)
 
 
     return div1
