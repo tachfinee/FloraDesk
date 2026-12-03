@@ -61,7 +61,18 @@ async function main(){
         
 
     })
+
+    plantesCards.addEventListener("click",(event)=>{
+        const id = event.target.dataset.supprimer
+        if(!id){
+            return
+        }
+        deletePlante(id)
+        
+    })
+
 }
+
 
 function validation(event){
 
@@ -142,7 +153,7 @@ function ajoutPlante(event){
     }
 
     plantes.push(plante)
-    console.log(plantes)
+    
 }
 
 function dashboard(plantes){
@@ -168,10 +179,10 @@ function afficherPlantes(plantes){
     })
 }
 
-function deletePlante(event){
-    const id = event.currentTarget.dataset.supprimer
-    console.log("---------")
-    console.log(plantes)
+function deletePlante(id){
+    
+    plantes.splice(plantes.findIndex((plante)=>plante.id==id),1)
+    afficherPlantes(plantes)
     
 }
 
@@ -205,7 +216,6 @@ function planteCard(plante){
     supprimer.setAttribute("class","bg-red-500 hover:bg-red-700 text-white font-bold py-2 px-4 rounded")
     supprimer.setAttribute("data-supprimer",`${plante.id}`)
     supprimer.textContent="Supprimer"
-    supprimer.addEventListener('click',deletePlante)
 
 
     if(plante.quantity<=5){
