@@ -35,21 +35,25 @@
 
 </header>
 <main class="overflow-auto h-screen w-full p-5 flex flex-col">
-    <h2 class="text-4xl m-6" id="dashboard">Dashboard</h2>
-    <div class="grid grid-cols-3 gap-4 m-6" >
-        <article class="p-5 border border-2 border-[#EFEFEF] rounded-xl text-center">
-            <h2>Nombre total de références :</h2>
-            <span class="text-4xl" id="references"></span>
-        </article>
-        <article class="p-5 border border-2 border-[#EFEFEF] rounded-xl text-center">
-            <h2>Quantité globale d'unités en stock :</h2>
-            <span class="text-4xl" id="stock"></span>
-        </article>
-        <article class="p-5 border border-2 border-[#EFEFEF] rounded-xl text-center">
-            <h2>Valeur financière totale de l'inventaire :</h2>
-            <span class="text-4xl" id="total"></span>
-        </article>
+
+    <div class="flex flex-col" id="dashboard">
+        <h2 class="text-4xl m-6">Dashboard</h2>
+        <div class="grid grid-cols-3 gap-4 m-6" >
+            <article class="p-5 border border-2 border-[#EFEFEF] rounded-xl text-center">
+                <h2>Nombre total de références :</h2>
+                <span class="text-4xl" id="references"></span>
+            </article>
+            <article class="p-5 border border-2 border-[#EFEFEF] rounded-xl text-center">
+                <h2>Quantité globale d'unités en stock :</h2>
+                <span class="text-4xl" id="stock"></span>
+            </article>
+            <article class="p-5 border border-2 border-[#EFEFEF] rounded-xl text-center">
+                <h2>Valeur financière totale de l'inventaire :</h2>
+                <span class="text-4xl" id="total"></span>
+            </article>
+        </div>
     </div>
+
     <div class="bg-[#E7F2E9] rounded-xl p-6 flex flex-col gap-8">
         <h2 class="text-4xl">Météo</h2>
         <form class="">
@@ -168,11 +172,6 @@
         
     </dialog>
     
-    <dialog id="deleteConfirmationDialog" class="m-auto rounded-xl shadow-lg backdrop:bg-black/50 p-8">
-        <p>ok</p>
-        <button id="closeDeleteDialogYes" class="text-center rounded text-[#08241F] hover:bg-[#D2E6D6] bg-[#E7F2E9]">Oui</button>
-        <button id="closeDeleteDialogFermer" class="text-center rounded text-[#08241F] hover:bg-[#D2E6D6] bg-[#E7F2E9]">Fermer</button>
-    </dialog>
 
 
 </main>
