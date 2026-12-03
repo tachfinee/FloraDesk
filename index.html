@@ -113,6 +113,18 @@
     <div class="m-8 text-center border border-2 border-[#EFEFEF] rounded-xl" id="inventaire">
         <h2 class="text-5xl m-6">Inventaire des plantes</h2>
         <input type="text" name="search" id="search" placeholder="Rechercher..." class="m-2 text-[#08241F] border rounded-xl p-4">
+
+        <label for="pet-select">Choisissez une Catégorie :</label>
+
+        <select name="filterCategory" id="filterCategory">
+            <option value="">--Veuillez choisir une option--</option>
+            <option value="Plante d'intérieur">Plante d'intérieur</option>
+            <option value="Aromatique">Aromatique</option>
+            <option value="Arbre fruitier">Arbre fruitier</option>
+            <option value="Succulente">Succulente</option>
+            <option value="Plante ornementale">Plante ornementale</option>
+            
+        </select>
         <div class="grid grid-cols-3 p-5  m-4 gap-8" id="plantesCards">
             
             
