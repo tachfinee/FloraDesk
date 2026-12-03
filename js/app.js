@@ -21,6 +21,8 @@ const total=document.getElementById("total")
 const ajoutPlanteBtn=document.getElementById("ajoutPlante")
 const ajoutPlanteDialog = document.getElementById("ajoutPlanteDialog")
 const closeDialog=document.getElementById("closeDialog")
+const deleteConfirmationDialog=document.getElementById("deleteConfirmationDialog")
+const closeDeleteDialog=document.getElementById("closeDeleteDialog")
 
 let pname = document.getElementById("pname")
 let scientificName = document.getElementById("scientificName")
@@ -30,7 +32,13 @@ let watering = document.getElementById("watering")
 let quantity = document.getElementById("quantity")
 let price = document.getElementById("price")
 
+
+
+const idInput = document.getElementById("idInput")
+
 let plantes = [];
+
+let planteUpdate
 
 async function main(){
     plantes = await getData()
@@ -50,14 +58,24 @@ async function main(){
 
     formAjout.addEventListener("submit",(event)=>{
         event.preventDefault()
-        if (validation(event)){
-            ajoutPlante(event)
-            afficherPlantes(plantes)
-        
 
+
+        if(validation(event)){
+            if(formAjout.id.value){
+                updateFormNewValues(formAjout)
+                formAjout.id.value=null
+            }else{
+                ajoutPlante(event)
+            }
+            viderChamp()
+            formAjout.reset()
+            afficherPlantes(plantes)
             ajoutPlanteDialog.close()
+
+
         }
 
+        
         
 
     })
@@ -66,21 +84,30 @@ async function main(){
 
 }
 
+deleteConfirmationDialog.addEventListener("click",(event)=>{
+
+    if (event.target.id==="closeDeleteDialogYes"){
+
+        deleteConfirmationDialog.close()
+    }
+    
+})
+
 function deleteUpdateEvent(event){
         const idSupprimer = event.target.dataset.supprimer
         const idModifier = event.target.dataset.modifier
         if(idSupprimer){
+            deleteConfirmationDialog.showModal()
             deletePlante(idSupprimer)
         }
         if(idModifier){
-            console.log(idModifier)
+            updatePlante(idModifier)
         }
         
 
 
 }
 
-//event -> afficher -> event
 
 function validation(event){
 
@@ -129,9 +156,9 @@ function validation(event){
         valide=false
     }
 
-    if(!valide){
-        return false
-    }
+   
+    return valide
+    
     
 }
 
@@ -191,6 +218,57 @@ function deletePlante(id){
     
     plantes.splice(plantes.findIndex((plante)=>plante.id==id),1)
     afficherPlantes(plantes)
+    
+}
+
+function updatePlante(id){
+
+    let planteUpdate = plantes.find((plante)=>plante.id == id)
+
+    updateForm(planteUpdate)
+    afficherPlantes(plantes)
+
+}
+
+function updateForm(planteUpdate){
+    ajoutPlanteDialog.showModal()
+
+    formAjout.pname.value=planteUpdate.name
+    formAjout.scientificName.value=planteUpdate.scientificName
+    formAjout.category.value=planteUpdate.category
+    formAjout.exposition.value=planteUpdate.exposition
+    formAjout.watering.value=planteUpdate.watering
+    formAjout.quantity.value=planteUpdate.quantity
+    formAjout.price.value=planteUpdate.price
+    formAjout.image.value=planteUpdate.image
+    formAjout.id.value=planteUpdate.id
+
+
+}
+
+function updateFormNewValues(formAjout){
+
+    let planteUpdate = plantes.find((plante)=>plante.id == formAjout.id.value)
+
+    
+
+    planteUpdate.name=formAjout.pname.value
+    
+    planteUpdate.scientificName=formAjout.scientificName.value
+    
+    planteUpdate.category=formAjout.category.value
+    
+    planteUpdate.exposition=formAjout.exposition.value
+    
+    planteUpdate.watering=formAjout.watering.value
+    
+    planteUpdate.quantity=formAjout.quantity.value
+    
+    planteUpdate.price=formAjout.price.value
+    
+    planteUpdate.image=formAjout.image.value    
+
+    
     
 }
 
