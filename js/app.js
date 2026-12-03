@@ -22,7 +22,13 @@ const ajoutPlanteBtn=document.getElementById("ajoutPlante")
 const ajoutPlanteDialog = document.getElementById("ajoutPlanteDialog")
 const closeDialog=document.getElementById("closeDialog")
 
-
+let pname = document.getElementById("pname")
+let scientificName = document.getElementById("scientificName")
+let category = document.getElementById("category")
+let exposition = document.getElementById("exposition")
+let watering = document.getElementById("watering")
+let quantity = document.getElementById("quantity")
+let price = document.getElementById("price")
 
 let plantes = [];
 
@@ -38,6 +44,7 @@ async function main(){
 
     closeDialog.addEventListener("click",()=>{
         formAjout.reset()
+        viderChamp()
         ajoutPlanteDialog.close()
     })
 
@@ -47,21 +54,17 @@ async function main(){
             ajoutPlante(event)
             afficherPlantes(plantes)
         
+
             ajoutPlanteDialog.close()
         }
+
         
 
     })
 }
 
 function validation(event){
-    let pname = document.getElementById("pname")
-    let scientificName = document.getElementById("scientificName")
-    let category = document.getElementById("category")
-    let exposition = document.getElementById("exposition")
-    let watering = document.getElementById("watering")
-    let quantity = document.getElementById("quantity")
-    let price = document.getElementById("price")
+
 
     let valide=true
 
@@ -113,25 +116,16 @@ function validation(event){
     
 }
 
-function isNotEmpty(event,str){
-    if(str=="pname"){
-        if(event.currentTarget.pname.value == 0){
-            throw new Error(`Le champ Nom de la plante est vide`)
-        }
-    }
-    if(str=="scientificName"){
-        if(event.currentTarget.scientificName.value == 0){
-            throw new Error(`Le champ Nom scientifique est vide`)
-        }
-    }
-        if(str=="scientificName"){
-        if(event.currentTarget.pname.value == 0){
-            throw new Error(`Le champ Nom scientifique est vide`)
-        }
-    }
 
-    
-    
+
+function viderChamp(){
+    pname.textContent=""
+    scientificName.textContent=""
+    category.textContent=""
+    exposition.textContent=""
+    watering.textContent=""
+    quantity.textContent=""
+    price.textContent=""
 }
 
 function ajoutPlante(event){
