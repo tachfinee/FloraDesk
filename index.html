@@ -56,20 +56,15 @@
 
     <div class="bg-[#E7F2E9] rounded-xl p-6 flex flex-col gap-8">
         <h2 class="text-4xl">Météo</h2>
-        <form class="">
-            <label for="pet-select">Ville:</label>
-
-            <select name="ville" id="pet-select">
-                <option value="">Veuillez selectionner une ville</option>
-                <option value="dog">Agadir</option>
-                <option value="cat">Youssoufia</option>
-                <option value="hamster">Casablanca</option>
-                <option value="parrot">Rabat</option>
-
-            </select>
+        <hr>
+        <form class="self-end" id="formVille">
+            <label for="ville">Ville:</label>
+            <input type="text" name="ville" class="border">
+            <input type="submit" value="Rechercher" class="text-[#08241F] bg-[#10B981] hover:bg-[#059669] p-1 rounded-lg">
         </form>
+        <span id="city" class="text-4xl"></span>
         <div class="">
-            <span class="text-4xl">22 °C </span>
+            <span class="text-4xl" id="temperature"></span>
             <div class="grid grid-cols-3 gap-4 m-6 text-[#839D99]">
                 
                 <article class="bg-[#08241F] border rounded-xl p-4 flex flex-row items-center gap-4">
@@ -77,7 +72,7 @@
                     <div class="flex flex-col gap-2">
                         
                         <h3>Vent</h3>
-                        <span class="text-2xl">11 km/h</span>
+                        <span class="text-2xl" id="wind"></span>
                     </div>
                     
                 </article>
@@ -87,7 +82,7 @@
                     <div class="flex flex-col gap-2">
                         
                         <h3>Précipitations</h3>
-                        <span class="text-2xl">0%</span>
+                        <span class="text-2xl" id="precipitation"></span>
                     </div>
                     
                 </article>
