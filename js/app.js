@@ -505,11 +505,14 @@ eventWeather()
 
 async function weather(event){
         event.preventDefault()
+        const loader=document.getElementById("loader")
+        loader.style.display='block'
 
         let coordinates
 
         try{
             coordinates = await getCoordinates(event.target.ville.value)
+            loader.style.display="none"
 
             if(coordinates==null){
                 throw new Error("Ville introuvable")
