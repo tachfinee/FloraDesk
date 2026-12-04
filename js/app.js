@@ -23,6 +23,7 @@ const ajoutPlanteDialog = document.getElementById("ajoutPlanteDialog")
 const closeDialog=document.getElementById("closeDialog")
 const search=document.getElementById("search")
 const filterCategory=document.getElementById("filterCategory")
+const sort=document.getElementById("sort")
 
 let pname = document.getElementById("pname")
 let scientificName = document.getElementById("scientificName")
@@ -354,8 +355,77 @@ search.addEventListener("input",(e)=>{
 
 filterCategory.addEventListener("input",(e)=>{
 
-    alert(e.target.value)
     const searchedPlantes = plantes.filter(plante => plante.category === e.target.value)
     afficherPlantes(searchedPlantes)
 
 })
+
+sort.addEventListener("input",(e)=>{
+
+    let sortdePlantes
+switch (e.target.value) {
+  case "nomAz":
+    sortdePlantes=sortAz()
+    break
+  case "nomZa":
+    sortdePlantes=sortZa()
+    break
+  case "prixCroissant":
+    sortdePlantes=sortPrixCroissant()
+    break
+  case "prixDeroissant":
+    sortdePlantes=sortPrixDecroissant()
+    break
+  case "quantite":
+    sortdePlantes=sortQuantity()
+    break
+  default:
+    sortdePlantes=plantes
+}
+
+afficherPlantes(sortdePlantes)
+    
+})
+
+function sortAz(){
+
+    const sortdePlantes = [...plantes].sort((a,b)=> {
+            if(a.name.toUpperCase()<b.name.toUpperCase()){
+                return -1
+            }
+            if(a.name.toUpperCase()>b.name.toUpperCase()){
+                return 1
+            } 
+            return 0
+        })
+    return sortdePlantes
+}
+
+function sortZa(){
+
+    const sortdePlantes = [...plantes].sort((a,b)=> {
+            if(a.name.toUpperCase()<b.name.toUpperCase()){
+                return 1
+            }
+            if(a.name.toUpperCase()>b.name.toUpperCase()){
+                return -1
+            } 
+            return 0
+        })
+        return sortdePlantes
+}
+
+function sortPrixCroissant(){
+    const sortdePlantes = [...plantes].sort((a, b) => a.price - b.price);
+    return sortdePlantes
+}
+
+function sortPrixDecroissant(){
+    const sortdePlantes = [...plantes].sort((a, b) => b.price - a.price);
+    return sortdePlantes
+}
+
+function sortQuantity(){
+    const sortdePlantes = [...plantes].sort((a, b) => b.quantity - a.quantity);
+    return sortdePlantes
+}

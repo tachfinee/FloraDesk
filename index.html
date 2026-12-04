@@ -114,7 +114,7 @@
         <h2 class="text-5xl m-6">Inventaire des plantes</h2>
         <input type="text" name="search" id="search" placeholder="Rechercher..." class="m-2 text-[#08241F] border rounded-xl p-4">
 
-        <label for="pet-select">Choisissez une Catégorie :</label>
+        <label for="filterCategory">Choisissez une Catégorie :</label>
 
         <select name="filterCategory" id="filterCategory">
             <option value="">--Veuillez choisir une option--</option>
@@ -124,6 +124,16 @@
             <option value="Succulente">Succulente</option>
             <option value="Plante ornementale">Plante ornementale</option>
             
+        </select>
+        <label for="sort">Trier :</label>
+
+        <select name="sort" id="sort">
+            <option value="choix">--Veuillez choisir une option--</option>
+            <option value="nomAz">par nom (A-Z)</option>
+            <option value="nomZa">par nom (Z-A)</option>
+            <option value="prixCroissant">par prix (croissant)</option>
+            <option value="prixDeroissant">par prix (décroissant)</option>
+            <option value="quantite">par quantité en stock</option>            
         </select>
         <div class="grid grid-cols-3 p-5  m-4 gap-8" id="plantesCards">
             
