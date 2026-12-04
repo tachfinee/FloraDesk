@@ -350,12 +350,32 @@ function stockCritique(){
 search.addEventListener("input",(e)=>{
     
     const searchedPlantes = plantes.filter(plante=>plante.name.toUpperCase().includes(e.target.value.toUpperCase()) || plante.scientificName.toUpperCase().includes(e.target.value.toUpperCase()))
+    
+    
+    if(searchedPlantes.length == 0){
+        emptyState()
+        return
+    }
     afficherPlantes(searchedPlantes)
 })
 
+function emptyState(){
+    plantesCards.textContent=''
+    span = document.createElement("span")
+    span.className="text-[#839D99] text-lg"
+    span.textContent="Aucun résultat trouvé"
+    plantesCards.appendChild(span)
+}
+
 filterCategory.addEventListener("input",(e)=>{
 
-    const searchedPlantes = plantes.filter(plante => plante.category === e.target.value)
+    let searchedPlantes
+    if(e.target.value ==="choix"){
+         searchedPlantes=plantes
+    }else{
+         searchedPlantes = plantes.filter(plante => plante.category === e.target.value)
+    }
+    
     afficherPlantes(searchedPlantes)
 
 })
