@@ -472,7 +472,7 @@ async function getCoordinates(city){
         const data = await response.json()
         
 
-       alert(data.results)
+       
         return data.results
     } catch (error){
         
