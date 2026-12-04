@@ -109,12 +109,15 @@ function deleteUpdateEvent(event){
             
         })
         .then((result) => {
-            deletePlante(idSupprimer)
-            if (result.isConfirmed) Swal.fire({
+            
+            if (result.isConfirmed) {
+                Swal.fire({
                 title: "Supprimé!",
                 text: "Votre élément a été supprimé.",
                 icon: "success"
-            });
+            })
+            deletePlante(idSupprimer)
+        }
         
         });
 
