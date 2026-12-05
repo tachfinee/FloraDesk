@@ -1,0 +1,67 @@
+
+
+
+import {plantesCards} from './state.js'
+
+export function afficherPlantes(plantes){
+    plantesCards.textContent=""
+    plantes.value.forEach((plante)=>{
+        plantesCards.appendChild(planteCard(plante))
+    })
+}
+
+function planteCard(plante){
+    const div1 = document.createElement("div")
+    div1.setAttribute("class","max-w-sm rounded overflow-hidden shadow-lg")
+    const div2 = document.createElement("img")
+    div2.setAttribute("class","w-full h-48")
+    div2.setAttribute("alt",`${plante.name}`)
+    div2.setAttribute("src",`${plante.image}`)
+    const div3 = document.createElement("div")
+    div3.setAttribute("class","px-6 py-4")
+    const div4=document.createElement("div")
+    div4.setAttribute("class","font-bold text-2xl mb-2")
+    div4.textContent=`${plante.name}`
+    const div5=document.createElement("span")
+    div5.setAttribute("class","text-gray-700 text-left")
+    const div6=document.createElement("p")
+    div6.textContent=`Nom scientifique : ${plante.scientificName}`
+    const div7=document.createElement("p")
+    div7.textContent=`Catégorie : ${plante.category}`
+    const div8=document.createElement("p")
+    div8.textContent=`Exposition : ${plante.exposition}`
+    const div9=document.createElement("p")
+    div9.textContent=`Arrosage : ${plante.watering}`
+    const div10=document.createElement("p")
+    div10.textContent=`Quantité :${plante.quantity}`
+    const div11=document.createElement("p")
+    div11.textContent=`Prix : ${plante.price}`
+    const supprimer=document.createElement("button")
+    supprimer.setAttribute("class","bg-red-500 hover:bg-red-700 text-white font-bold m-2 py-2 px-4 rounded")
+    supprimer.setAttribute("data-supprimer",`${plante.id}`)
+    supprimer.textContent="Supprimer"
+    const modifier=document.createElement("button")
+    modifier.className="bg-blue-500 hover:bg-blue-700 text-white font-bold m-2 py-2 px-4 rounded"
+    modifier.setAttribute("data-modifier",`${plante.id}`)
+    modifier.textContent="Modifier"
+
+
+    if(plante.quantity<=5){
+        div5.append(stockCritique())
+    }
+
+
+    div1.append(div2,div3)
+    div3.append(div4,div5)
+    div5.append(div6,div7,div8,div9,div10,div11,supprimer,modifier)
+
+
+    return div1
+}
+
+function stockCritique(){
+    let stock = document.createElement("span")
+    stock.setAttribute("class","inline-block bg-red-200 rounded-full px-3 py-1 text-sm font-semibold text-red-700 mr-2 mb-2")
+    stock.textContent="Stock critique"
+    return stock
+}
