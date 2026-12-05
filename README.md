@@ -59,7 +59,6 @@ afin de faciliter leur entretien.
 -   Contrôle des valeurs saisies en JavaScript.
 -   Affichage de messages d'erreur pour les saisies invalides.
 
-La validation est réalisée sans expressions régulières (Regex).
 
 ## Technologies utilisées
 
@@ -85,6 +84,19 @@ FloraDesk/
 │
 ├── js/
 │   └── app.js
+│   └── dashboard.js
+│   └── filter-category.js
+│   └── get-data.js
+│   └── handle-modal.js
+│   └── handle-plant.js
+│   └── plant-cards.js
+│   └── save-plant.js
+│   └── search.js
+│   └── sort.js
+│   └── state.js
+│   └── validation.js
+│   └── weather-ui.js
+│   └── weather.js
 │
 ├── plants.json
 │
