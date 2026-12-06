@@ -1,55 +1,89 @@
 
 import {pname,scientificName,category,exposition,watering,quantity,price} from './state.js'
 
-export function validation(event){
 
+export function validation(event){
 
     let valide=true
 
-    if (event.currentTarget.pname.value == ""){
-        
-        pname.textContent="Ce champ ne peut pas être vide"
+    let plant = {
+        name : event.currentTarget.pname.value, 
+        scientificName : event.currentTarget.scientificName.value,
+        category : event.currentTarget.category.value,
+        exposition : event.currentTarget.exposition.value,
+        watering : event.currentTarget.watering.value,
+        quantity : event.currentTarget.quantity.value,
+        price : event.currentTarget.price.value
+}
+
+try {
+    isEmpty(plant.name)
+    isTextValid(plant.name)
+} catch (error) {
+            pname.textContent=error.message
         valide=false
+}
+try {
+    isEmpty(plant.scientificName)
+    isTextValid(plant.scientificName)
+} catch (error) {
+            scientificName.textContent=error.message
+        valide=false
+}
+try {
+    isEmpty(plant.exposition)
+    isTextValid(plant.exposition)
+} catch (error) {
+            exposition.textContent=error.message
+        valide=false
+}
+try {
+    isEmpty(plant.watering)
+    isTextValid(plant.watering)
+} catch (error) {
+            watering.textContent=error.message
+        valide=false
+}
+try {
+    isNegative(plant.quantity)
+} catch (error) {
+            quantity.textContent=error.message
+        valide=false
+}
+try {
+    isNegative(plant.price)
+} catch (error) {
+            price.textContent=error.message
+        valide=false
+}
+
+return valide
+
+
+
+
+
+}
+
+
+function isEmpty(plant){
+    if (plant == ""){
+        throw new Error("Ce champ ne peut pas être vide.")
     }
-    if (event.currentTarget.scientificName.value == ""){
-        
-        scientificName.textContent="Ce champ ne peut pas être vide"
-        valide=false
+}
+
+function isNegative(plant){
+    if (plant <0 || !plant){
+        throw new Error("Saisissez un nombre supérieur à zéro.")
     }
-    if (event.currentTarget.category.value == ""){
-        
-        category.textContent="Ce champ ne peut pas être vide"
-        valide=false
-    }
-    if (event.currentTarget.exposition.value == ""){
-        
-        exposition.textContent="Ce champ ne peut pas être vide"
-        valide=false
-    }
-    if (event.currentTarget.watering.value == ""){
-        
-        watering.textContent="Ce champ ne peut pas être vide"
-        valide=false
-    }
-    if (event.currentTarget.quantity.value == ""){
-        
-        quantity.textContent="Ce champ ne peut pas être vide"
-        valide=false
-    }else if(Number(event.currentTarget.quantity.value) < 0){
-        quantity.textContent="La quantité doit être supérieur à zéro"
-        valide=false
-    }
-    if (event.currentTarget.price.value == ""){
-        
-        price.textContent="Ce champ ne peut pas être vide"
-        valide=false
-    }else if(Number(event.currentTarget.price.value) < 0){
-        price.textContent="La quantité doit être supérieur à zéro"
-        valide=false
+}
+
+function isTextValid(plant){
+    const textPattern= /[a-zA-Z]+/
+
+    if(!textPattern.test(plant)){
+        throw new Error("Veuillez saisir un texte valide.")
     }
 
-   
-    return valide
-    
     
 }

@@ -33,9 +33,9 @@ function planteCard(plante){
     const div9=document.createElement("p")
     div9.textContent=`Arrosage : ${plante.watering}`
     const div10=document.createElement("p")
-    div10.textContent=`Quantité :${plante.quantity}`
+    div10.textContent=`Quantité : ${plante.quantity}`
     const div11=document.createElement("p")
-    div11.textContent=`Prix : ${plante.price}`
+    div11.textContent=`Prix : ${plante.price} DH`
     const supprimer=document.createElement("button")
     supprimer.setAttribute("class","bg-red-500 hover:bg-red-700 text-white font-bold m-2 py-2 px-4 rounded")
     supprimer.setAttribute("data-supprimer",`${plante.id}`)

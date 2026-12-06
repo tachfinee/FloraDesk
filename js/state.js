@@ -21,4 +21,7 @@ export const search=document.getElementById("search")
 export const filterCategory=document.getElementById("filterCategory")
 export const sort=document.getElementById("sort")
 
+
+export const categoryDiv=document.getElementById("categoryDiv")
+
 export const url = './plants.json'

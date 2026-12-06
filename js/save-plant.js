@@ -3,6 +3,7 @@
     import { plantes,ajoutPlanteDialog} from './state.js'
     import {validation} from './validation.js'
     import {viderChamp} from './handle-modal.js'
+    import { dashboard } from './dashboard.js'
     
     
     export function savePlant(){
@@ -10,13 +11,17 @@
         formAjout.addEventListener("submit",(event)=>{
         event.preventDefault()
 
+        viderChamp()
 
         if(validation(event)){
             if(formAjout.id.value){
                 updateFormNewValues(formAjout)
                 formAjout.id.value=null
+
+                dashboard(plantes)
             }else{
                 ajoutPlante(event)
+                dashboard(plantes)
             }
             viderChamp()
             formAjout.reset()
@@ -25,7 +30,7 @@
 
 
         }
-
+        
         })
     }
 

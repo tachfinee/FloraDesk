@@ -22,7 +22,6 @@ import { getData } from './get-data.js';
 
 
 
-
 main()
 
 
@@ -43,6 +42,8 @@ async function main(){
     savePlant()
 
     handlePlant()
+
+
 
 }
 

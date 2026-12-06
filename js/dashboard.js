@@ -4,6 +4,9 @@ const stock= document.getElementById("stock")
 const total=document.getElementById("total")
 
 export function dashboard(plantes){
+    references.textContent=""
+    stock.textContent=""
+    total.textContent=""
     references.textContent=`${getReference(plantes.value)}`
     stock.textContent=`${getQuantity(plantes.value)}`
     total.textContent=`${getTotal(plantes.value)} DH`
