@@ -3,6 +3,8 @@ import {afficherPlantes} from './plant-cards.js'
 
 import { plantes,plantesCards } from './state.js'
 
+import { dashboard } from './dashboard.js'
+
 export function handlePlant(){
     plantesCards.addEventListener("click",handlePlantAction)
 }
@@ -36,6 +38,7 @@ function handlePlantAction(event){
                 icon: "success"
             })
             deletePlante(idSupprimer)
+            dashboard(plantes)
         }
         
         });
@@ -101,9 +104,12 @@ export function updateFormNewValues(formAjout){
     
     planteUpdate.watering=formAjout.watering.value
     
-    planteUpdate.quantity=formAjout.quantity.value
+    planteUpdate.quantity=Number(formAjout.quantity.value)
     
-    planteUpdate.price=formAjout.price.value
+
+    planteUpdate.price=Number(formAjout.price.value)
+
+    
     
     planteUpdate.image=formAjout.image.value    
 

@@ -29,6 +29,12 @@
                     <span>Inventaire des plantes</span>
                 </a>
             </li>
+                        <li class="mr-2">
+                <a class="text-left block rounded py-2 px-4 hover:bg-[#1E3937] flex flex-row gap-3" href="#meteo">
+                    <img src="assets/icons/rainy.png" alt="plant">
+                    <span>Météo</span>
+                </a>
+            </li>
         </ul>
     </nav>
 
@@ -55,10 +61,10 @@
     </div>
 
 </div>
-    <div class="bg-[#E7F2E9] rounded-xl p-6 flex flex-col gap-8">
+    <div class="bg-[#E7F2E9] rounded-xl p-6 flex flex-col gap-8" id="meteo">
         <h2 class="text-4xl">Météo</h2>
         <hr>
-        <!-- From Uiverse.io by Javierrocadev --> 
+       
 <div id="loader" class="flex flex-row gap-2 hidden">
   <div class="w-4 h-4 rounded-full bg-green-700 animate-bounce"></div>
   <div class="w-4 h-4 rounded-full bg-green-700 animate-bounce [animation-delay:-.3s]"></div>
@@ -96,7 +102,7 @@
 
                 <article class="text-[#08241F] border rounded-xl p-4 flex flex-col ">
                     <h3>Conseil d'entretien</h3>
-                    <span class="text-2xl">Risque de pluie : réduire l'arrosage extérieur </span>
+                    <span class="text-2xl" id="conseil"></span>
                 </article>
             </div>
         </div>
@@ -157,9 +163,17 @@
                     <input type="text" name="scientificName" class="border rounded w-sm">
                     <span id="scientificName"></span>
                 </div>
-                <div class="flex flex-col gap-4">
-                    <label for="category">Categorie*</label>
-                    <input type="text" name="category" class="border rounded w-sm">
+                <div class="flex flex-col gap-4" id="categoryDiv">
+                    <label for="category">Catégorie*</label>
+                        <select name="category" class="border rounded w-sm">
+                            
+                            <option value="Plante d'intérieur">Plante d'intérieur</option>
+                            <option value="Aromatique">Aromatique</option>
+                            <option value="Arbre fruitier">Arbre fruitier</option>
+                            <option value="Succulente">Succulente</option>
+                            <option value="Plante ornementale">Plante ornementale</option>
+                        
+                    </select>
                     <span id="category"></span>
                 </div>
                 <div class="flex flex-col gap-4">
@@ -174,12 +188,12 @@
                 </div>
                 <div class="flex flex-col gap-4">
                     <label for="quantity">Quantité*</label>
-                    <input type="text" name="quantity" class="border rounded w-sm">
+                    <input type="number" name="quantity" class="border rounded w-sm">
                     <span id="quantity"></span>
                 </div>
                 <div class="flex flex-col gap-4">
                     <label for="price">Prix*</label>
-                    <input type="text" name="price" class="border rounded w-sm">
+                    <input type="number" name="price" class="border rounded w-sm">
                     <span id="price"></span>
                 </div>
                 
